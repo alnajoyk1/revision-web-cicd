@@ -23,5 +23,21 @@ pipeline {
                 '''
             }
         }
+
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKER_USERNAME',
+                    passwordVariable: 'DOCKER_PASSWORD'
+                )]) {
+                    bat '''
+                        "%DOCKER_PATH%" login -u %DOCKER_USERNAME% -p %DOCKER_PASSWORD%
+                        "%DOCKER_PATH%" push %DOCKER_USER%/%IMAGE_NAME%:%BUILD_NUMBER%
+                        "%DOCKER_PATH%" logout
+                    '''
+                }
+            }
+        }
     }
 }
