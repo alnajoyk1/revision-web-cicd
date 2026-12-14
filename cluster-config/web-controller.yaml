@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: revision-web-deploy
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: revision-web
+
+  template:
+    metadata:
+      labels:
+        app: revision-web
+
+    spec:
+      containers:
+        - name: nginx
+          image: alnajoyk1/revision-web:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
